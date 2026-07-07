@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}MindSpace{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">MindSpace</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="{{ url_for('index') }}" class="nav-link">Почетна</a></li>
+                <li><a href="{{ url_for('checkin') }}" class="nav-link">Денешен преглед</a></li>
+                <li><a href="{{ url_for('dashboard') }}" class="nav-link">Прегледи</a></li>
+                <li><a href="{{ url_for('challenges') }}" class="nav-link">Предизвици</a></li>
+                <li><a href="{{ url_for('badges') }}" class="nav-link">Значки</a></li>
+                <li><a href="{{ url_for('resources') }}" class="nav-link">Помош</a></li>
+                <li><a href="{{ url_for('about') }}" class="nav-link">За нас</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>🌟 MindSpace — Инспирирано од <strong>HBSC студијата</strong> · За млади, со млади</p>
+            <p class="footer-warning">⚠️ Ова не е замена за професионална помош. Ако ти треба поддршка, јави се на <strong>0800 12 12</strong> (бесплатна линија за деца).</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+</html>

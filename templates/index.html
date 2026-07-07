@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero">
+    <span class="hero-eyebrow">Инспирирано од HBSC студијата</span>
+    <h1>Здраво! Ова е твојот<br>MindSpace 🌱</h1>
+    <p>Следи го твоето расположение, гради здрави навики и откриј како се чувствуваш — секој ден, без притисок.</p>
+    {% if not today_entry %}
+    <a href="{{ url_for('checkin') }}" class="btn btn-primary btn-large pulse">Започни денешен преглед</a>
+    {% else %}
+    <div class="alert alert-info">
+        Денешниот преглед е завршен. Види ги сите твои <a href="{{ url_for('dashboard') }}" style="color: var(--accent-secondary); text-decoration: underline;">прегледи</a>.
+    </div>
+    {% endif %}
+</section>
+
+{% if entries %}
+<div class="streak-bar">
+    <div class="streak-item">
+        <div class="streak-number">🔥 {{ streak }}</div>
+        <div class="streak-label">Дена по ред</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">⭐ {{ points }}</div>
+        <div class="streak-label">Поени</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">🏅 {{ badges|length }}</div>
+        <div class="streak-label">Освоени значки</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">📊 {{ entries|length }}</div>
+        <div class="streak-label">Вкупно записи</div>
+    </div>
+</div>
+{% endif %}
+
+<section>
+    <h2 style="font-size: 1.8rem; margin-bottom: 0.5rem;">Што можеш да направиш денес?</h2>
+    <p class="text-secondary" style="margin-bottom: 1.5rem;">Избери нешто — секое мало дејство е чекор кон подобро себе.</p>
+    
+    <div class="grid grid-3">
+        <div class="card">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📝</div>
+            <h3 class="card-title">Дневник на расположение</h3>
+            <p class="card-subtitle">Запиши како се чувствуваш, колку спиеше, што правеше. Само 2 минути.</p>
+            <a href="{{ url_for('checkin') }}" class="btn btn-primary btn-block">Почни преглед</a>
+        </div>
+        
+        <div class="card">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">📊</div>
+            <h3 class="card-title">Твојот преглед</h3>
+            <p class="card-subtitle">Види графици и трендови. Откриј што влијае на твоето расположение.</p>
+            <a href="{{ url_for('dashboard') }}" class="btn btn-secondary btn-block">Отвори ги прегледите</a>
+        </div>
+        
+        <div class="card">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🎯</div>
+            <h3 class="card-title">Предизвици</h3>
+            <p class="card-subtitle">Завршувај мали дневни предизвици. Освојувај поени и значки.</p>
+            <a href="{{ url_for('challenges') }}" class="btn btn-accent btn-block">Види предизвици</a>
+        </div>
+    </div>
+</section>
+
+{% if challenges %}
+<section class="mt-3">
+    <h2 style="font-size: 1.5rem; margin-bottom: 1rem;">Денешни инспирации</h2>
+    <div class="grid grid-3">
+        {% for challenge in challenges %}
+        <div class="challenge" data-category="{{ challenge.category }}">
+            <div class="challenge-header">
+                <div class="challenge-title">{{ challenge.title }}</div>
+                <div class="challenge-points">+{{ challenge.points }} ⭐</div>
+            </div>
+            <div class="challenge-desc">{{ challenge.desc }}</div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<section class="mt-3">
+    <div class="alert alert-warning">
+        <strong>💚 Важно:</strong> Ако се чувствуваш преоптоварено/а, анксиозно/а или тажно/а подолго време — зборувај со некој. Не си сам/а.
+        <a href="{{ url_for('resources') }}" style="color: var(--accent-secondary); text-decoration: underline; margin-left: 0.5rem;">Контактирај помош →</a>
+    </div>
+</section>
+
+{% endblock %}

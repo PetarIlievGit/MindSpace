@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">Визуализација</span>
+    <h1>Твоите прегледи</h1>
+    <p>Податоците раскажуваат приказна — откриј ја твојата.</p>
+</section>
+
+{% if not entries %}
+<div class="card text-center" style="max-width: 600px; margin: 2rem auto;">
+    <div style="font-size: 4rem; margin-bottom: 1rem;">📈</div>
+    <h2 class="card-title">Нема уште податоци</h2>
+    <p class="card-subtitle">Внеси како се чувствуваш за да го видиш твојот преглед.</p>
+    <a href="{{ url_for('checkin') }}" class="btn btn-primary mt-1">Започни преглед</a>
+</div>
+{% else %}
+
+{% if stats %}
+<div class="grid grid-4 mb-2">
+    <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-value">{{ stats.total_entries }}</div>
+        <div class="stat-label">Вкупно записи</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">📈</div>
+        <div class="stat-value">{{ stats.avg_mood }}</div>
+        <div class="stat-label">Просечно расположение</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">😴</div>
+        <div class="stat-value">{{ stats.avg_sleep }}ч</div>
+        <div class="stat-label">Просечен сон</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon">💭</div>
+        <div class="stat-value">{{ stats.avg_stress }}</div>
+        <div class="stat-label">Просечен стрес</div>
+    </div>
+</div>
+{% endif %}
+
+{% if mood_chart %}
+<div class="card mb-2">
+    <h2 class="card-title">Расположение низ времето</h2>
+    <p class="card-subtitle">Како си се чувствувал/а во последните 14 дена</p>
+    <img src="data:image/png;base64,{{ mood_chart }}" alt="Графикон на расположение" style="width: 100%; border-radius: 12px; margin-top: 1rem;">
+</div>
+{% endif %}
+
+{% if factors_chart %}
+<div class="card mb-2">
+    <h2 class="card-title">🔍 Што влијае на твоето расположение?</h2>
+    <p class="card-subtitle">Сон, физичка активност и стрес — трите главни фактори</p>
+    <img src="data:image/png;base64,{{ factors_chart }}" alt="Фактори" style="width: 100%; border-radius: 12px; margin-top: 1rem;">
+</div>
+{% endif %}
+
+{% if stats %}
+<div class="card mb-2">
+    <h2 class="card-title">Клучни детали</h2>
+    <div class="recommendation">
+        <strong>Низа од денови:</strong> {{ stats.streak }} {{ 'ден' if stats.streak == 1 else 'дена' }} по ред — {{ 'неверојатно!' if stats.streak >= 7 else 'продолжи така!' }}
+    </div>
+    <div class="recommendation">
+        <strong>Последни 7 дена:</strong> Просечно расположение {{ stats.recent_7_avg }}/5. 
+        {% if stats.recent_7_avg >= 4 %}
+        Одлично се грижиш за себе.
+        {% elif stats.recent_7_avg >= 3 %}
+        Стабилно. Мали чекори носат големи промени.
+        {% else %}
+        Изгледа потешко — зборувај со некој, не си сам/а.
+        {% endif %}
+    </div>
+    <div class="recommendation">
+        <strong>Сон:</strong> {{ stats.avg_sleep }}ч просечно. 
+        {% if stats.avg_sleep < 7 %}
+        Помалку од препорачаните 8-10ч за твојата возраст.
+        {% elif stats.avg_sleep > 11 %}
+        Можеби премногу — телото можеби кажува дека му треба одмор.
+        {% else %}
+        Во границите на препорачаното. Браво!
+        {% endif %}
+    </div>
+    <div class="recommendation">
+        <strong>Активност:</strong> {{ stats.avg_exercise }} мин дневно просечно. 
+        {% if stats.avg_exercise < 30 %}
+        Препорака е 60 мин. Обиди се 10 мин прошетка утре.
+        {% elif stats.avg_exercise >= 60 %}
+        Одлично! Го исполнуваш дневниот таргет.
+        {% else %}
+        Добро, но може уште малку повеќе.
+        {% endif %}
+    </div>
+</div>
+{% endif %}
+
+<div class="card">
+    <h2 class="card-title">Сите твои записи</h2>
+    <ul class="entry-list mt-1">
+        {% for entry in entries|reverse %}
+        <li class="entry-item">
+            <div class="entry-mood">
+                {% if entry.mood == 5 %}😄
+                {% elif entry.mood == 4 %}🙂
+                {% elif entry.mood == 3 %}😐
+                {% elif entry.mood == 2 %}😕
+                {% else %}😞{% endif %}
+            </div>
+            <div class="entry-info">
+                <div class="entry-date">{{ entry.date }}</div>
+                <div class="entry-meta">
+                    {{ entry.sleep_hours }}ч ·
+                    {{ entry.exercise_min }}мин ·
+                    стрес {{ entry.stress_level }}/10
+                    {% if entry.mood_note %}
+                    · "{{ entry.mood_note[:60] }}{{ '...' if entry.mood_note|length > 60 else '' }}"
+                    {% endif %}
+                </div>
+            </div>
+        </li>
+        {% endfor %}
+    </ul>
+</div>
+
+{% endif %}
+
+{% endblock %}

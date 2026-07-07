@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">✓ Зачувано</span>
+    <h1>Браво! Прегледот е завршен 🌟</h1>
+    <p>Секој ден кога ја следиш твојата состојба е ден кога се грижиш за себе. Тоа е храброст.</p>
+</section>
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="card card-glow mb-2">
+        <h2 class="card-title">📊 Твојот денешен запис</h2>
+        <div class="grid grid-4 mt-1" style="gap: 1rem;">
+            <div class="stat-card">
+                <div class="stat-icon">
+                    {% if entry.mood == 5 %}😄
+                    {% elif entry.mood == 4 %}🙂
+                    {% elif entry.mood == 3 %}😐
+                    {% elif entry.mood == 2 %}😕
+                    {% else %}😞{% endif %}
+                </div>
+                <div class="stat-value">{{ entry.mood }}/5</div>
+                <div class="stat-label">Расположение</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">😴</div>
+                <div class="stat-value">{{ entry.sleep_hours }}ч</div>
+                <div class="stat-label">Сон</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🏃</div>
+                <div class="stat-value">{{ entry.exercise_min }}</div>
+                <div class="stat-label">Активност (мин)</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💭</div>
+                <div class="stat-value">{{ entry.stress_level }}/10</div>
+                <div class="stat-label">Стрес</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-2">
+        <h2 class="card-title">💡 Препораки за тебе</h2>
+        <p class="card-subtitle">Врз основа на твоите податоци денес:</p>
+        {% for rec in recommendations %}
+        <div class="recommendation">{{ rec }}</div>
+        {% endfor %}
+    </div>
+
+    {% if new_badges %}
+    <div class="card card-glow mb-2" style="border-color: var(--accent-secondary);">
+        <h2 class="card-title">🎉 Нова значка освоена!</h2>
+        <div class="grid grid-3 mt-1">
+            {% for badge in new_badges %}
+            <div class="badge earned">
+                <div class="badge-icon">{{ badge.icon }}</div>
+                <div class="badge-name">{{ badge.name }}</div>
+                <div class="badge-desc">{{ badge.desc }}</div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+
+    <div class="streak-bar">
+        <div class="streak-item">
+            <div class="streak-number">🔥 {{ streak }}</div>
+            <div class="streak-label">Дена по ред</div>
+        </div>
+        <div class="streak-item">
+            <div class="streak-number">⭐ {{ points }}</div>
+            <div class="streak-label">Вкупно поени</div>
+        </div>
+    </div>
+
+    <div class="flex-center mt-2 gap-1" style="gap: 1rem;">
+        <a href="{{ url_for('dashboard') }}" class="btn btn-primary">Види ги прегледите</a>
+        <a href="{{ url_for('challenges') }}" class="btn btn-accent">Предизвици (+ поени)</a>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary">Назад почетна</a>
+    </div>
+</div>
+
+{% endblock %}

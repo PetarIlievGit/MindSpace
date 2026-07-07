@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">Дневник</span>
+    <h1>Како се чувствуваш денес?</h1>
+    <p>Нема точни или погрешни одговори. Биди искрен/а со себе — тоа е првиот чекор.</p>
+</section>
+
+<form method="POST" action="{{ url_for('checkin') }}" class="card" style="max-width: 700px; margin: 0 auto;">
+    <input type="hidden" name="date" value="{{ today }}">
+    
+    <div class="form-group">
+        <label class="form-label">1. Твоето расположение денес</label>
+        <div class="mood-selector">
+            <label class="mood-option">
+                <input type="radio" name="mood" value="1" required>
+                <div>😞</div>
+                <span class="mood-option-label">Лошо</span>
+            </label>
+            <label class="mood-option">
+                <input type="radio" name="mood" value="2">
+                <div>😕</div>
+                <span class="mood-option-label">Тешко</span>
+            </label>
+            <label class="mood-option">
+                <input type="radio" name="mood" value="3" checked>
+                <div>😐</div>
+                <span class="mood-option-label">Неутрално</span>
+            </label>
+            <label class="mood-option">
+                <input type="radio" name="mood" value="4">
+                <div>🙂</div>
+                <span class="mood-option-label">Добро</span>
+            </label>
+            <label class="mood-option">
+                <input type="radio" name="mood" value="5">
+                <div>😄</div>
+                <span class="mood-option-label">Одлично</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="mood_note">2. Сакаш да објасниш? (опционално)</label>
+        <textarea class="form-textarea" name="mood_note" id="mood_note" 
+                  placeholder="Што мислиш, зошто се чувствуваш така? Било што — нема да биде оценето."></textarea>
+    </div>
+
+    <hr style="border: none; border-top: 1px solid var(--border); margin: 2rem 0;">
+
+    <div class="form-group">
+        <label class="form-label" for="sleep_hours">3. Колку часови спиеше вчера ноќе?</label>
+        <div class="range-row">
+            <input type="range" class="form-range" name="sleep_hours" id="sleep_hours" 
+                   min="0" max="12" step="0.5" value="7" oninput="this.nextElementSibling.textContent = this.value + 'ч'">
+            <span class="range-value">7ч</span>
+        </div>
+        <div class="form-hint">Спиењето е еден од најважните фактори за ментално здравје (HBSC).</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="sleep_quality">4. Квалитет на сонот</label>
+        <div class="range-row">
+            <input type="range" class="form-range" name="sleep_quality" id="sleep_quality" 
+                   min="1" max="5" step="1" value="3" oninput="this.nextElementSibling.textContent = this.value + '/5'">
+            <span class="range-value">3/5</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="exercise_min">5. Физичка активност денес (во минути)</label>
+        <div class="range-row">
+            <input type="range" class="form-range" name="exercise_min" id="exercise_min" 
+                   min="0" max="180" step="5" value="0" oninput="this.nextElementSibling.textContent = this.value + ' мин'">
+            <span class="range-value">0 мин</span>
+        </div>
+        <div class="form-hint">Официјална препорака: 60 мин дневно за млади. Но, секое движење помага.</div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label">6. Колку социјална интеракција имаше денес?</label>
+        <div class="option-grid">
+            <label class="option-card">
+                <input type="radio" name="social_interaction" value="low" required>
+                <div>😶</div>
+                <span class="option-card-label">Малку/само</span>
+            </label>
+            <label class="option-card">
+                <input type="radio" name="social_interaction" value="medium" checked>
+                <div>👋</div>
+                <span class="option-card-label">Нормално</span>
+            </label>
+            <label class="option-card">
+                <input type="radio" name="social_interaction" value="high">
+                <div>🤗</div>
+                <span class="option-card-label">Многу</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="stress_level">7. Ниво на стрес денес (1 = без стрес, 10 = екстремен)</label>
+        <div class="range-row">
+            <input type="range" class="form-range" name="stress_level" id="stress_level" 
+                   min="1" max="10" step="1" value="5" oninput="this.nextElementSibling.textContent = this.value + '/10'">
+            <span class="range-value">5/10</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="screen_time">8. Време пред екран денес (часови, без училишна работа)</label>
+        <div class="range-row">
+            <input type="range" class="form-range" name="screen_time" id="screen_time" 
+                   min="0" max="16" step="0.5" value="2" oninput="this.nextElementSibling.textContent = this.value + 'ч'">
+            <span class="range-value">2ч</span>
+        </div>
+    </div>
+
+    <div class="form-group">
+        <label class="form-label" for="gratitude">9. За што си благодарен/а денес? (опционално)</label>
+        <textarea class="form-textarea" name="gratitude" id="gratitude" 
+                  placeholder="И најмалите работи имаат вредност — сонцје, добра песна, насмевка..."></textarea>
+    </div>
+
+    <div class="alert alert-info">
+        🔒 Твоите податоци се приватни и остануваат на твојот уред. Никој друг нема пристап.
+    </div>
+
+    <button type="submit" class="btn btn-primary btn-block btn-large">Зачувај преглед</button>
+</form>
+
+<script>
+document.querySelectorAll('.form-range').forEach(range => {
+    const valueSpan = range.nextElementSibling;
+    range.addEventListener('input', () => {
+        if (range.name === 'sleep_hours') valueSpan.textContent = range.value + 'ч';
+        else if (range.name === 'sleep_quality') valueSpan.textContent = range.value + '/5';
+        else if (range.name === 'exercise_min') valueSpan.textContent = range.value + ' мин';
+        else if (range.name === 'stress_level') valueSpan.textContent = range.value + '/10';
+        else if (range.name === 'screen_time') valueSpan.textContent = range.value + 'ч';
+    });
+});
+</script>
+
+{% endblock %}

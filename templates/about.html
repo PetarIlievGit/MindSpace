@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">За проектот</span>
+    <h1>За MindSpace</h1>
+    <p>Зошто постои оваа апликација и што научивме од HBSC.</p>
+</section>
+
+<div style="max-width: 800px; margin: 0 auto;">
+
+    <div class="card mb-2">
+        <h2 class="card-title">Што е MindSpace?</h2>
+        <p style="color: var(--text-secondary); line-height: 1.8;">
+            MindSpace е дигитална помош за ментална добросостојба дизајниран за млади на возраст 11-15 години.
+            Го комбинира <strong>дневник на расположение</strong>, <strong>предизвици</strong>, 
+            <strong>игри</strong> и <strong>препораки</strong> за да им помогне на младите да го разберат 
+            и подобрат нивното ментално здравје.
+        </p>
+    </div>
+
+    <div class="card mb-2">
+        <h2 class="card-title">HBSC инспирација</h2>
+        <p style="color: var(--text-secondary); line-height: 1.8;">
+            <strong>HBSC (Health Behaviour in School-aged Children)</strong> е меѓународна студија за здравјето и 
+            навиките на младите. Според HBSC наодите:
+        </p>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 2; margin-top: 0.5rem;">
+            <li>Околу <strong>15-20% од адолесцентите</strong> пријавуваат високо ниво на стрес</li>
+            <li><strong>35-40%</strong> спие помалку од препорачаните 8-10 часа</li>
+            <li><strong>1 од 4</strong> млади пријавуваат дека се чувствуваат осамено</li>
+            <li>Физичката активност <strong>опаѓа</strong> со возраста, особено кај девојчињата</li>
+            <li>Здравите навики во адолесценција <strong>влијаат на цел живот</strong></li>
+        </ul>
+        <p style="color: var(--text-secondary); line-height: 1.8; margin-top: 1rem;">
+            MindSpace ги адресира овие предизвици преку интерактивно следење, едукација и градење навики.
+        </p>
+    </div>
+
+    <div class="card mb-2">
+        <h2 class="card-title">Адресирани HBSC теми</h2>
+        <div class="grid grid-2 mt-1">
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Ментално здравје</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Следење расположение, препораки</p>
+            </div>
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Стрес и анксиозност</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Дишење и ресурси</p>
+            </div>
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Спиење</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Часови и квалитет</p>
+            </div>
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Физичка активност</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Графици и предизвици</p>
+            </div>
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Дигитална благосостојба</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Дневно седење на уред</p>
+            </div>
+            <div>
+                <strong style="color: var(--accent-secondary);">✓ Социјална поврзаност</strong>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">Интеракција и поддршка</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-2">
+        <h2 class="card-title">Функционалности</h2>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li><strong>Дневник на расположение</strong> — Запиши како се чувствуваш секој ден (5 нивоа)</li>
+            <li><strong>Фактори на расположение</strong> — Сон, вежбање, социјална интеракција, стрес</li>
+            <li><strong>Препораки</strong> — Персонализирани совети врз основа на податоци</li>
+            <li><strong>Прегледите со графици</strong> — Визуелизација на 14 дена</li>
+            <li><strong>Предизвици</strong> — 10+ предизвици во 6 категории</li>
+            <li><strong>Совети</strong> — Совети базирани на расположение</li>
+            <li><strong>Ресурси за помош</strong> — Линии и контакти за поддршка</li>
+        </ul>
+    </div>
+    
+    <div class="card">
+        <h2 class="card-title">Референци</h2>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li><a href="https://hbsc.org" style="color: var(--accent-secondary);">HBSC International Study</a> — Меѓународна студија за здравјето на младите</li>
+            <li>WHO — Mental Health of Adolescents</li>
+            <li>UNICEF — Adolescent Mental Health</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">Колекција</span>
+    <h1>Твоите значки</h1>
+    <p>Секоја значка е знак дека си направил/а нешто добро за себе. Браво!</p>
+</section>
+
+<div class="streak-bar">
+    <div class="streak-item">
+        <div class="streak-number">{{ earned|length }} / {{ badges|length }}</div>
+        <div class="streak-label">Освоени</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">⭐ {{ points }}</div>
+        <div class="streak-label">Поени</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">📊 {{ (earned|length / badges|length * 100) | round(0) | int }}%</div>
+        <div class="streak-label">Прогрес</div>
+    </div>
+</div>
+
+<div class="progress-bar-container mt-2" style="max-width: 600px; margin: 2rem auto;">
+    <div style="background: var(--bg-elevated); border-radius: 12px; height: 20px; overflow: hidden;">
+        <div style="background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)); height: 100%; width: {{ (earned|length / badges|length * 100) }}%; transition: width 0.5s;"></div>
+    </div>
+</div>
+
+<div class="grid grid-4 mt-2">
+    {% for badge in badges %}
+    <div class="badge {{ 'earned' if badge.id in earned }}">
+        <div class="badge-icon">{{ badge.icon }}</div>
+        <div class="badge-name">{{ badge.name }}</div>
+        <div class="badge-desc">{{ badge.desc }}</div>
+        {% if badge.id in earned %}
+        <div style="margin-top: 0.8rem; color: var(--accent-secondary); font-weight: 700; font-size: 0.85rem;">✓ Освоена</div>
+        {% else %}
+        <div style="margin-top: 0.8rem; color: var(--text-muted); font-size: 0.8rem;">Заклучена</div>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

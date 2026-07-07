@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">Игри</span>
+    <h1>Предизвици</h1>
+    <p>Мали дејства. Големи промени. Освојувај поени и значки.</p>
+</section>
+
+<div class="streak-bar">
+    <div class="streak-item">
+        <div class="streak-number">⭐ {{ points }}</div>
+        <div class="streak-label">Твои поени</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">✓ {{ completed_ids|length }}</div>
+        <div class="streak-label">Завршени</div>
+    </div>
+    <div class="streak-item">
+        <div class="streak-number">⏳ {{ challenges|length - completed_ids|length }}</div>
+        <div class="streak-label">Преостанати</div>
+    </div>
+</div>
+
+<div class="grid grid-2 mt-2">
+    {% for challenge in challenges %}
+    <div class="challenge {{ 'completed' if challenge.id in completed_ids }}" data-category="{{ challenge.category }}">
+        <div class="challenge-header">
+            <div>
+                <div class="challenge-title">{{ challenge.title }}</div>
+                <div style="margin-top: 0.3rem;">
+                    {% if challenge.category == 'physical' %}<span class="category-tag">🏃 Физичко</span>
+                    {% elif challenge.category == 'emotional' %}<span class="category-tag">💗 Емоционално</span>
+                    {% elif challenge.category == 'mindfulness' %}<span class="category-tag">🧘 Mindfulness</span>
+                    {% elif challenge.category == 'social' %}<span class="category-tag">👥 Социјално</span>
+                    {% elif challenge.category == 'digital' %}<span class="category-tag">📱 Дигитално</span>
+                    {% elif challenge.category == 'sleep' %}<span class="category-tag">😴 Сон</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="challenge-points">+{{ challenge.points }} ⭐</div>
+        </div>
+        <div class="challenge-desc">{{ challenge.desc }}</div>
+        {% if challenge.id in completed_ids %}
+        <button class="btn btn-success btn-block" disabled>✓ Завршено</button>
+        {% else %}
+        <button class="btn btn-primary btn-block complete-btn" data-challenge-id="{{ challenge.id }}">
+            Заврши предизвик
+        </button>
+        {% endif %}
+    </div>
+    {% endfor %}
+</div>
+
+<style>
+.category-tag {
+    display: inline-block;
+    padding: 0.2rem 0.6rem;
+    background: var(--bg-elevated);
+    border-radius: 8px;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+</style>
+
+<script>
+document.querySelectorAll('.complete-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+        const challengeId = btn.dataset.challengeId;
+        btn.disabled = true;
+        btn.textContent = 'Се зачувува...';
+        
+        try {
+            const response = await fetch(`/complete_challenge/${challengeId}`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await response.json();
+            
+            if (data.success) {
+                btn.className = 'btn btn-success btn-block';
+                btn.textContent = `✓ +${data.points_added} поени!`;
+                
+                // Покажи конфети ефект
+                showConfetti();
+                
+                // По 2 секунди релоадирај
+                setTimeout(() => location.reload(), 1500);
+            }
+        } catch (e) {
+            btn.disabled = false;
+            btn.textContent = 'Заврши предизвик';
+            alert('Грешка. Обиди се повторно.');
+        }
+    });
+});
+
+function showConfetti() {
+    const colors = ['#8b7fd6', '#f0c674', '#82c4c3', '#e07b91', '#7fb069'];
+    for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.style.cssText = `
+            position: fixed;
+            top: -10px;
+            left: ${Math.random() * 100}vw;
+            width: 10px;
+            height: 10px;
+            background: ${colors[Math.floor(Math.random() * colors.length)]};
+            z-index: 9999;
+            pointer-events: none;
+            animation: confetti-fall ${2 + Math.random() * 2}s linear forwards;
+        `;
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 4000);
+    }
+}
+</script>
+
+{% endblock %}

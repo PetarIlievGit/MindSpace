@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="hero" style="padding: 1.5rem 0;">
+    <span class="hero-eyebrow">Помош</span>
+    <h1>Не си сам/а</h1>
+    <p>Понекогаш треба да зборуваш со некој. Овие се доверливи, бесплатни и за млади.</p>
+</section>
+
+<div class="alert alert-warning" style="max-width: 800px; margin: 0 auto 2rem;">
+    <strong>Ако сега ти е тешко:</strong><br>
+    Зборувај со доверлив возрасен (родител, наставник, тренер). Не мора да го решиш сам/а.
+</div>
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <h2 style="margin-bottom: 1rem;">Контакти за помош</h2>
+    <div class="grid grid-2">
+        {% for resource in resources %}
+        <div class="card">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">
+                {% if resource.type == 'phone' %}📞
+                {% elif resource.type == 'web' %}🌐
+                {% elif resource.type == 'school' %}🏫
+                {% else %}💬{% endif %}
+            </div>
+            <h3 class="card-title">{{ resource.name }}</h3>
+            <p class="card-subtitle">{{ resource.desc }}</p>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="card mt-2">
+        <h2 class="card-title">Кога да побараш помош?</h2>
+        <p class="card-subtitle">Не чекај да биде премногу тешко. Побарај поддршка ако:</p>
+        <ul style="color: var(--text-secondary); padding-left: 1.5rem; line-height: 2;">
+            <li>Се чувствуваш тажно/а или анксиозно/а повеќе од 2 недели</li>
+            <li>Имаш проблеми со спиење речити секоја ноќ</li>
+            <li>Мислиш дека никој не те разбира</li>
+            <li>Доживуваш булинг или сајбер-булинг</li>
+            <li>Имаш мисли за самоповредување (ВАЖНО: веднаш зборувај со возрасен!)</li>
+            <li>Само сакаш да разговараш со некој</li>
+        </ul>
+    </div>
+
+    <div class="card mt-2" style="background: linear-gradient(135deg, rgba(127, 176, 105, 0.1), rgba(130, 196, 195, 0.05)); border-color: var(--accent-green);">
+        <h2 class="card-title">Исто така, запомни:</h2>
+        <ul style="color: var(--text-primary); padding-left: 1.5rem; line-height: 2;">
+            <li><strong>Не си сам/а.</strong> Секој има тешки денови.</li>
+            <li><strong>Побарање помош е сила,</strong> не слабост.</li>
+            <li><strong>Возрасните сакаат да помогнат</strong> — но не можат ако не знаат.</li>
+            <li><strong>Имаш право</strong> на ментално здравје исто како и на физичко.</li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
